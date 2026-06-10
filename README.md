@@ -121,6 +121,67 @@ Add to your Cline MCP settings:
 }
 ```
 
+#### Visual Studio Code (GitHub Copilot)
+
+VS Code supports MCP servers natively through GitHub Copilot's **Agent mode** (VS Code 1.99+).
+
+**Option 1 — Workspace configuration** (checked into source control, applies to everyone opening this project):
+
+Create or edit `.vscode/mcp.json` in your project root:
+
+```json
+{
+  "servers": {
+    "db-analyzer": {
+      "command": "node",
+      "args": ["C:\\MCP-Servers\\db-analyzer\\build\\index.js"],
+      "env": {
+        "DB_HOST": "your-server.database.windows.net",
+        "DB_USER": "your-username",
+        "DB_PASSWORD": "your-password",
+        "DB_PORT": "1433",
+        "DB_ENCRYPT": "true",
+        "DB_TRUST_SERVER_CERT": "false"
+      }
+    }
+  }
+}
+```
+
+**Option 2 — User settings** (applies to all your VS Code projects):
+
+Open your user `settings.json` (<kbd>Ctrl/Cmd</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> → *Preferences: Open User Settings (JSON)*) and add:
+
+```json
+{
+  "mcp": {
+    "servers": {
+      "db-analyzer": {
+        "command": "node",
+        "args": ["C:\\MCP-Servers\\db-analyzer\\build\\index.js"],
+        "env": {
+          "DB_HOST": "your-server.database.windows.net",
+          "DB_USER": "your-username",
+          "DB_PASSWORD": "your-password",
+          "DB_PORT": "1433",
+          "DB_ENCRYPT": "true",
+          "DB_TRUST_SERVER_CERT": "false"
+        }
+      }
+    }
+  }
+}
+```
+
+**Activating the server:**
+
+1. Open the Copilot Chat panel (<kbd>Ctrl/Cmd</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd>)
+2. Switch to **Agent mode** using the mode selector at the bottom of the chat input
+3. Click the **Tools** button (⚙) to verify `db-analyzer` appears in the tool list
+4. Start chatting — Copilot will automatically invoke the MCP tools as needed
+
+> **Note:** If the server doesn't appear, run **MCP: List Servers** from the Command Palette to refresh, and check the output panel for errors.
+
 #### Other MCP Clients
 
 For other MCP-compatible clients (Cursor, Continue, etc.), refer to their documentation for adding custom MCP servers. The general pattern is:
